@@ -67,8 +67,13 @@ input,select,textarea{background:rgba(255,255,255,.05)}
 .pb{background:linear-gradient(135deg,rgba(0,229,255,.22),rgba(0,229,255,.1));border:1px solid rgba(0,229,255,.4);color:#00e5ff}
 .cd b,.st{font-family:'Geist Mono',ui-monospace,monospace}
 nav{left:50%;right:auto;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:calc(100% - 28px);max-width:440px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(10,10,14,.7);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);padding:5px;gap:4px}
-nav button{border-radius:999px;padding:10px 0}
+nav button{border-radius:999px;padding:10px 0;font-size:12px;font-weight:600}
 nav button.on{background:rgba(0,229,255,.15);color:#00e5ff;box-shadow:none}
+.dh{display:flex;align-items:baseline;gap:14px}
+.kg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 4px}
+.kp small{display:block}.kp .st{font-size:30px;font-weight:300;font-family:'Geist Mono',ui-monospace,monospace;margin-top:4px}
+.dg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(min-width:900px){body{max-width:1240px;padding:32px 40px 110px}.dh h1{font-size:38px}.dg h1{font-size:20px;font-weight:500}.dg .sub{display:none}}
 </style>
 </head>
 <body>
@@ -78,10 +83,12 @@ nav button.on{background:rgba(0,229,255,.15);color:#00e5ff;box-shadow:none}
 <script>
 const K="lifeos.v1",$=s=>document.querySelector(s);
 const D={bts:"BTS",trv:"Travail",prj:"Projets",fin:"Finances",san:"Santé"};
-let S={dl:[],pj:[],hb:[{id:"h1",n:"Sport",d:[]},{id:"h2",n:"Anglais",d:[]}],id:[]},tab="today";
+let S={dl:[],pj:[],hb:[{id:"h1",n:"Sport",d:[]},{id:"h2",n:"Anglais",d:[]}],id:[],tx:[]},tab="today";
 try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
-const norm=()=>{S.pj.forEach(p=>{p.jl=p.jl||[];p.bp=p.bp||0;p.bd=p.bd||0;p.it=p.it||[]})};norm();
+const norm=()=>{S.tx=S.tx||[];S.pj.forEach(p=>{p.jl=p.jl||[];p.bp=p.bp||0;p.bd=p.bd||0;p.it=p.it||[]})};norm();
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const validTx=t=>t&&typeof t.id==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)&&(t.type==="expense"||t.type==="income")&&Number.isFinite(t.amount)&&t.amount>0;
+if(!S.mig){try{const o=JSON.parse(localStorage.getItem("depenses.v1"));if(Array.isArray(o)){const k=new Set(S.tx.map(t=>t.id));o.forEach(t=>{if(validTx(t)&&!k.has(t.id))S.tx.push({id:t.id,date:t.date,type:t.type,amount:t.amount,note:String(t.note||""),category:t.category??null})})}}catch(e){}S.mig=1}
 const iso=d=>{d=new Date(d);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const today=iso(Date.now());
 const diff=s=>Math.round((new Date(s+"T00:00")-new Date(today+"T00:00"))/864e5);
@@ -161,11 +168,35 @@ function vRev(){
   <h3>Données</h3><div class="card"><small>Les données restent sur cet appareil. Exporte un fichier JSON pour les sauvegarder ou les ouvrir sur Mac.</small><div class="r"><button class="sb g" data-a="exp">Exporter</button><label class="sb g" for="file" style="justify-content:center;margin:0;cursor:pointer">Importer</label></div><small id="ms"></small></div>`;
 }
 
-const T=[["today","Aujourd’hui",vToday],["pj","Projets",vProj],["hb","Habitudes",vHab],["id","Idées",vIdea],["rv","Revue",vRev]];
-function draw(){
-  $("#app").innerHTML=T.find(t=>t[0]==tab)[2]();
-  $("#nav").innerHTML=T.map(t=>`<button class="${t[0]==tab?"on":""}" data-a="tab" data-i="${t[0]}">${t[1]}</button>`).join("");
+let ym=iso(Date.now()).slice(0,7);
+const eurf=new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"});
+function vBud(){
+  const [y,m]=ym.split("-").map(Number),rows=S.tx.filter(t=>t.date.startsWith(ym)).sort((a,b)=>b.date.localeCompare(a.date));
+  const sm=ty=>rows.filter(t=>t.type==ty).reduce((s,t)=>s+t.amount,0),inc=sm("income"),ex=sm("expense"),rest=inc-ex;
+  return `<div class="r" style="align-items:center"><button class="sb" data-a="mo" data-i="-1" aria-label="Mois précédent">‹</button><h1 class="g" style="text-align:center;font-size:20px;margin:0">${new Date(y,m-1,1).toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</h1><button class="sb" data-a="mo" data-i="1" aria-label="Mois suivant">›</button></div>
+  <div class="card"><small>Il te reste</small><div class="st" style="font-size:40px;font-weight:300;color:${rest<0?"var(--rd)":"var(--ac)"}">${eurf.format(rest)}</div><div class="r" style="margin-bottom:0"><small class="g">Entrées<br><b>${eurf.format(inc)}</b></small><small class="g" style="text-align:right">Dépensé<br><b>${eurf.format(ex)}</b></small></div></div>
+  <div class="card"><div class="r" style="margin-top:0"><select id="bt"><option value="expense">Dépense</option><option value="income">Entrée</option></select><input id="ba" inputmode="decimal" placeholder="0,00" aria-label="Montant en euros"></div><div class="r"><input id="bn" placeholder="Note (facultatif)"><input id="bd" type="date" value="${iso(Date.now())}"></div><button class="pb" data-a="addTx">Ajouter</button><small id="be" class="late"></small></div>
+  <div class="card">${rows.map(t=>`<div class="row"><div class="g"><div>${esc(t.note||(t.type=="income"?"Entrée":"Dépense"))}</div><small>${new Date(t.date+"T00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</small></div><b style="font-family:'Geist Mono',ui-monospace,monospace;font-weight:400;${t.type=="income"?"color:var(--ac)":""}">${t.type=="income"?"+":"−"}${eurf.format(t.amount)}</b><button class="x" data-a="delTx" data-i="${t.id}" aria-label="Supprimer">×</button></div>`).join("")||'<div class="empty">Rien ce mois-ci.</div>'}</div>`;
 }
+function vDash(){
+  const open=S.dl.filter(x=>!x.dn),late=open.filter(x=>diff(x.d)<0).length,now=open.filter(x=>diff(x.d)==0).length;
+  const pc=S.pj.filter(p=>p.jl.length).map(p=>p.jl.filter(o=>o.ok).length/p.jl.length),av=pc.length?Math.round(pc.reduce((a,b)=>a+b,0)/pc.length*100):0;
+  const rest=S.tx.filter(t=>t.date.startsWith(today.slice(0,7))).reduce((s,t)=>s+(t.type=="income"?t.amount:-t.amount),0);
+  const k=(l,v,c)=>`<div class="card kp"><small>${l}</small><div class="st"${c?` style="color:${c}"`:""}>${v}</div></div>`;
+  return `<div class="dh"><h1>Life OS</h1><span class="sub">${fmt(today)}</span></div>
+  <div class="kg">${k("En retard",late,late?"var(--rd)":"")}${k("Aujourd’hui",now)}${k("Avancement des projets",av+" %")}${k("Reste ce mois",eurf.format(rest),rest<0?"var(--rd)":"var(--ac)")}</div>
+  <div class="dg"><div>${vToday()}${vProj()}</div><div>${vBud()}${vHab()}${vIdea()}</div></div>`;
+}
+const W=()=>matchMedia("(min-width:900px)").matches;
+let wasW=W();
+const tabs=()=>W()?[["dash","Tableau de bord",vDash],["rv","Revue et données",vRev]]:T;
+const T=[["today","Jour",vToday],["pj","Projets",vProj],["hb","Habitudes",vHab],["id","Idées",vIdea],["bg","Budget",vBud],["rv","Revue",vRev]];
+function draw(){
+  const L=tabs();if(!L.some(t=>t[0]==tab))tab=L[0][0];
+  $("#app").innerHTML=L.find(t=>t[0]==tab)[2]();
+  $("#nav").innerHTML=L.map(t=>`<button class="${t[0]==tab?"on":""}" data-a="tab" data-i="${t[0]}">${t[1]}</button>`).join("");
+}
+addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>{if(W()!==wasW){wasW=W();draw()}},150)});
 function act(a,i){
   if(a=="tab")tab=i;
   else if(a=="addDl"){const t=v("t").trim();if(!t)return;S.dl.push({id:uid(),t,d:v("d")||today,m:v("m")||"prj",p:$("#p").checked})}
@@ -179,6 +210,9 @@ function act(a,i){
   else if(a=="addJl"){const t=v("jl"+i).trim();if(!t)return;S.pj.find(y=>y.id==i).jl.push({t,ok:0})}
   else if(a=="tgJl"){const [p,k]=i.split("|"),o=S.pj.find(y=>y.id==p).jl[k];o.ok=o.ok?0:1}
   else if(a=="delJl"){const [p,k]=i.split("|");S.pj.find(y=>y.id==p).jl.splice(k,1)}
+  else if(a=="mo"){const [y,m]=ym.split("-").map(Number);ym=iso(new Date(y,m-1+Number(i),1)).slice(0,7)}
+  else if(a=="addTx"){const am=parseFloat(v("ba").replace(/\s/g,"").replace(",","."));if(!(am>0)){$("#be").textContent="Entre un montant supérieur à 0.";return}const d=v("bd");if(!d)return;S.tx.push({id:uid(),date:d,type:v("bt"),amount:Math.round(am*100)/100,note:v("bn").trim(),category:null});ym=d.slice(0,7)}
+  else if(a=="delTx"){if(!confirm("Supprimer cette opération ?"))return;S.tx=S.tx.filter(y=>y.id!=i)}
   else if(a=="addHb"){const n=v("hn").trim();if(!n)return;S.hb.push({id:uid(),n,d:[]})}
   else if(a=="tgHb"){const h=S.hb.find(y=>y.id==i),k=h.d.indexOf(today);k<0?h.d.push(today):h.d.splice(k,1)}
   else if(a=="delHb")S.hb=S.hb.filter(y=>y.id!=i);
@@ -192,7 +226,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button[data-a]")
 document.addEventListener("change",e=>{const t=e.target;if(!t.dataset)return;const a=t.dataset.a;if(a=="nx"||a=="bp"||a=="bd"){const p=S.pj.find(y=>y.id==t.dataset.i);if(a=="nx")p.nx=t.value.trim();else p[a]=Math.max(0,parseFloat(String(t.value).replace(",","."))||0);save();draw()}});
 const msg=t=>{const m=$("#ms");if(m)m.textContent=t};
 async function exportData(){
-  const name="lifeos-"+today+".json",file=new File([JSON.stringify({schemaVersion:1,kind:"lifeos",exportedAt:new Date().toISOString(),data:S},null,2)],name,{type:"application/json"});
+  const dev=/iPhone|iPad|iPod/.test(navigator.userAgent)?"iphone":"mac",hm=new Date().toTimeString().slice(0,5).replace(":","h"),name="lifeos-"+dev+"-"+today+"-"+hm+".json",file=new File([JSON.stringify({schemaVersion:1,kind:"lifeos",exportedAt:new Date().toISOString(),data:S},null,2)],name,{type:"application/json"});
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});msg("Export prêt.");return}}catch(e){if(e.name==="AbortError")return}
   const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);msg("Fichier téléchargé.");
 }
@@ -200,10 +234,14 @@ $("#file").onchange=async e=>{
   const f=e.target.files[0];e.target.value="";if(!f)return;
   try{
     const p=JSON.parse(await f.text());
-    if(p.schemaVersion!==1||p.kind!=="lifeos"||!p.data)throw new Error("format");
-    if(!confirm("Remplacer les données de cet appareil par celles de ce fichier ?"))return;
-    S=Object.assign({dl:[],pj:[],hb:[],id:[]},p.data);norm();save();tab="rv";draw();msg("Données importées.");
-  }catch{msg("Fichier non reconnu : choisis un export du Life OS.")}
+    if(p.kind==="lifeos"&&p.schemaVersion===1&&p.data){
+      if(!confirm("Remplacer les données de cet appareil par celles de ce fichier ?"))return;
+      S=Object.assign({dl:[],pj:[],hb:[],id:[],tx:[]},p.data);norm();save();tab="rv";draw();msg("Données importées.");
+    }else if(p.schemaVersion===1&&Array.isArray(p.transactions)){
+      const k=new Set(S.tx.map(t=>t.id)),add=p.transactions.filter(t=>validTx(t)&&!k.has(t.id)).map(t=>({id:t.id,date:t.date,type:t.type,amount:t.amount,note:String(t.note||""),category:t.category??null}));
+      S.tx=S.tx.concat(add);save();tab="rv";draw();msg(add.length+" opération(s) de l’appli Dépenses importée(s).");
+    }else throw new Error("format");
+  }catch{msg("Fichier non reconnu : choisis un export du Life OS ou de l’appli Dépenses.")}
 };
 draw();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
