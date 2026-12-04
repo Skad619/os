@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Life OS</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Life OS">
+<meta name="theme-color" content="#050507">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@300;400;500&display=swap">
+<style>
+
+:root{box-sizing:border-box;--bg:#050507;--sf:rgba(255,255,255,.03);--tx:#f5f5f7;--mu:rgba(255,255,255,.45);--ln:rgba(255,255,255,.08);--ac:#00e5ff;--on:#041318;--rd:#fb923c;--ok:#00e5ff;
+--bts:#4aa3ff;--trv:#e0a84a;--prj:#2fd4a0;--fin:#a98bff;--san:#ff8a65;color-scheme:dark;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 ui-rounded,system-ui,-apple-system,sans-serif;padding:16px 14px 88px;max-width:640px;margin-inline:auto}
+h1{font-size:28px;font-weight:700;margin:4px 0 2px;letter-spacing:-.01em}
+h3{font-size:15px;font-weight:600;color:var(--mu);margin:20px 0 6px}
+.sub{color:var(--mu);margin:0 0 14px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px;margin:10px 0}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:9px 10px;width:100%;min-width:0}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.r{display:flex;gap:8px;margin:8px 0}
+label{display:flex;gap:8px;align-items:center;color:var(--mu);font-size:14px;margin:6px 0}
+label input{width:auto}
+.pb{background:var(--ac);color:var(--on);border:0;border-radius:8px;padding:10px 14px;font:600 15px inherit;font-family:inherit;width:100%;cursor:pointer}
+.sb{background:none;border:1px solid var(--ln);color:var(--tx);border-radius:8px;padding:8px 12px;font:500 14px inherit;font-family:inherit;cursor:pointer}
+.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}
+.row:last-child{border-bottom:0}
+.g{flex:1;min-width:0;overflow-wrap:anywhere}
+small{color:var(--mu);font-size:13px}
+.tg{display:inline-block;color:#fff;border-radius:4px;padding:0 6px;font-size:12px;font-weight:600;margin-right:6px}
+.ck{flex:none;width:26px;height:26px;border-radius:7px;border:2px solid var(--mu);background:none;cursor:pointer;padding:0;color:var(--on);font-weight:700}
+.ck.on{background:var(--ok);border-color:var(--ok)}
+.ck.on:after{content:"✓"}
+.x{background:none;border:0;color:var(--mu);font-size:22px;cursor:pointer;padding:0 4px;line-height:1}
+.cds{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.cd{flex:none;min-width:108px;max-width:150px;background:var(--sf);border:1px solid var(--ln);border-left:5px solid var(--ac);border-radius:8px;padding:8px 10px}
+.cd b{display:block;font-size:26px;font-weight:700;line-height:1.1}
+.cd span{font-size:13px;color:var(--mu)}
+.late{color:var(--rd);font-weight:600}
+.warn{border-left:5px solid var(--rd)}
+.dots{display:flex;gap:4px;margin-top:4px}
+.dots i{width:12px;height:12px;border-radius:3px;background:var(--ln)}
+.dots i.on{background:var(--ok)}
+.st{font-weight:700;font-size:20px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--sf);border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;border:0;color:var(--mu);font:600 13px inherit;font-family:inherit;padding:13px 2px;cursor:pointer}
+nav button.on{color:var(--ac);box-shadow:inset 0 3px 0 var(--ac)}
+textarea{height:90px;font-size:13px}
+.empty{color:var(--mu);padding:8px 0}
+.bar{height:8px;border-radius:4px;background:var(--ln);overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--ac)}
+
+body{background:#050507;color:#f5f5f7;font-family:'Geist',ui-rounded,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+body::before,body::after{content:"";position:fixed;border-radius:50%;pointer-events:none;z-index:-1}
+body::before{top:-120px;left:-160px;width:420px;height:420px;opacity:.2;background:radial-gradient(circle,rgba(0,229,255,.55),transparent 70%)}
+body::after{bottom:-100px;right:-120px;width:480px;height:480px;opacity:.15;background:radial-gradient(circle,rgba(120,80,255,.5),transparent 70%)}
+h1{font-weight:300;font-size:32px}
+.card{-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-color:rgba(255,255,255,.06);border-radius:1rem}
+input,select,textarea{background:rgba(255,255,255,.05)}
+.tg{color:#041318}
+.pb{background:linear-gradient(135deg,rgba(0,229,255,.22),rgba(0,229,255,.1));border:1px solid rgba(0,229,255,.4);color:#00e5ff}
+.cd b,.st{font-family:'Geist Mono',ui-monospace,monospace}
+nav{left:50%;right:auto;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:calc(100% - 28px);max-width:440px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(10,10,14,.7);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);padding:5px;gap:4px}
+nav button{border-radius:999px;padding:10px 0}
+nav button.on{background:rgba(0,229,255,.15);color:#00e5ff;box-shadow:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav"></nav>
+<input id="file" type="file" accept="application/json,.json" hidden>
+<script>
+const K="lifeos.v1",$=s=>document.querySelector(s);
+const D={bts:"BTS",trv:"Travail",prj:"Projets",fin:"Finances",san:"Santé"};
+let S={dl:[],pj:[],hb:[{id:"h1",n:"Sport",d:[]},{id:"h2",n:"Anglais",d:[]}],id:[]},tab="today";
+try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const norm=()=>{S.pj.forEach(p=>{p.jl=p.jl||[];p.bp=p.bp||0;p.bd=p.bd||0;p.it=p.it||[]})};norm();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const iso=d=>{d=new Date(d);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const today=iso(Date.now());
+const diff=s=>Math.round((new Date(s+"T00:00")-new Date(today+"T00:00"))/864e5);
+const fmt=s=>new Date(s+"T00:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const v=i=>($("#"+i)||{}).value||"";
+const dayN=n=>n<0?"J+"+(-n):n==0?"Auj.":"J-"+n;
+
+function item(x){
+  const n=diff(x.d),m=x.m||"prj";
+  return `<div class="row"><button class="ck${x.dn?" on":""}" data-a="doneDl" data-i="${x.id}" aria-label="Terminer"></button>
+  <div class="g"><div>${esc(x.t)}</div><small><span class="tg" style="background:var(--${m})">${D[m]}</span>${fmt(x.d)}${n<0&&!x.dn?` <span class="late">en retard de ${-n} j</span>`:""}</small></div>
+  <button class="x" data-a="delDl" data-i="${x.id}" aria-label="Supprimer">×</button></div>`;
+}
+const grp=(t,l)=>l.length?`<h3>${t}</h3><div class="card">${l.map(item).join("")}</div>`:"";
+const opts=Object.entries(D).map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
+
+function vToday(){
+  const open=S.dl.filter(x=>!x.dn).sort((a,b)=>a.d<b.d?-1:1);
+  const pins=open.filter(x=>x.p);
+  return `<h1>Aujourd’hui</h1><p class="sub">${fmt(today)}</p>
+  <div class="card"><input id="t" placeholder="Nouvelle échéance (rendu, rdv, deadline…)">
+  <div class="r"><input id="d" type="date" value="${today}"><select id="m">${opts}</select></div>
+  <label><input id="p" type="checkbox"> Afficher en compte à rebours</label>
+  <button class="pb" data-a="addDl">Ajouter l’échéance</button></div>
+  ${pins.length?`<h3>Comptes à rebours</h3><div class="cds">${pins.map(x=>`<div class="cd" style="border-left-color:var(--${x.m||"prj"})"><b${diff(x.d)<0?' class="late"':""}>${dayN(diff(x.d))}</b><span>${esc(x.t)}</span></div>`).join("")}</div>`:""}
+  ${grp("En retard",open.filter(x=>diff(x.d)<0))}${grp("Aujourd’hui",open.filter(x=>diff(x.d)==0))}
+  ${grp("Cette semaine",open.filter(x=>diff(x.d)>0&&diff(x.d)<=7))}${grp("Plus tard",open.filter(x=>diff(x.d)>7))}
+  ${open.length?"":'<p class="empty">Rien à venir. Ajoute ta prochaine échéance ci-dessus.</p>'}`;
+}
+
+const eur=new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:0});
+const prog=p=>{const t=p.jl.length,d=p.jl.filter(o=>o.ok).length,c=t?Math.round(d/t*100):0;return `<div class="bar"><i style="width:${c}%"></i></div><small>${t?c+" % · "+d+"/"+t+" jalons":"Ajoute des jalons pour suivre l’avancement"}</small>`};
+const jal=p=>`<h3 style="margin-top:14px">Jalons</h3>${p.jl.map((o,k)=>`<div class="row"><button class="ck${o.ok?" on":""}" data-a="tgJl" data-i="${p.id}|${k}" aria-label="Fait"></button><div class="g"${o.ok?' style="text-decoration:line-through;color:var(--mu)"':""}>${esc(o.t)}</div><button class="x" data-a="delJl" data-i="${p.id}|${k}" aria-label="Retirer">×</button></div>`).join("")}<div class="r"><input id="jl${p.id}" placeholder="Ajouter un jalon"><button class="sb" data-a="addJl" data-i="${p.id}">Ajouter</button></div>`;
+const bud=p=>{const r=p.bp-p.bd;return `<h3 style="margin-top:14px">Budget</h3><div class="r"><label class="g" style="display:block">Prévu<input style="width:100%" type="number" inputmode="decimal" min="0" data-a="bp" data-i="${p.id}" value="${p.bp||""}"></label><label class="g" style="display:block">Dépensé<input style="width:100%" type="number" inputmode="decimal" min="0" data-a="bd" data-i="${p.id}" value="${p.bd||""}"></label></div><small>Reste : <b class="${r<0?"late":""}">${eur.format(r)}</b></small>`};
+function vProj(){
+  return `<h1>Projets</h1><p class="sub">Chaque projet garde une prochaine action.</p>
+  <div class="card"><div class="r"><input id="n" placeholder="Nom du projet"><button class="sb" data-a="addPj">Ajouter</button></div></div>
+  ${S.pj.map(p=>`<div class="card${p.nx?"":" warn"}"><div class="r" style="margin-top:0"><b class="g">${esc(p.n)}</b><button class="x" data-a="delPj" data-i="${p.id}" aria-label="Supprimer le projet">×</button></div>${prog(p)}
+  <small${p.nx?"":' class="late"'}>${p.nx?"Prochaine action":"Aucune prochaine action"}</small>
+  <input data-a="nx" data-i="${p.id}" value="${esc(p.nx)}" placeholder="Quelle est la prochaine étape concrète ?">
+  ${jal(p)}${bud(p)}<h3 style="margin-top:14px">Matériel / achats</h3>
+  ${p.it.map((o,k)=>`<div class="row"><button class="ck${o.ok?" on":""}" data-a="tgIt" data-i="${p.id}|${k}" aria-label="Acheté"></button><div class="g"${o.ok?' style="text-decoration:line-through;color:var(--mu)"':""}>${esc(o.t)}</div><button class="x" data-a="delIt" data-i="${p.id}|${k}" aria-label="Retirer">×</button></div>`).join("")}
+  <div class="r"><input id="it${p.id}" placeholder="Ajouter un élément"><button class="sb" data-a="addIt" data-i="${p.id}">Ajouter</button></div></div>`).join("")||'<p class="empty">Aucun projet. Crée le premier ci-dessus.</p>'}`;
+}
+
+const streak=h=>{let n=0,d=new Date();if(!h.d.includes(iso(d)))d.setDate(d.getDate()-1);while(h.d.includes(iso(d))){n++;d.setDate(d.getDate()-1)}return n};
+const last7=h=>{const r=[];for(let k=6;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);r.push(h.d.includes(iso(d)))}return r};
+
+function vHab(){
+  return `<h1>Habitudes</h1><p class="sub">Coche chaque jour, la série se construit.</p>
+  <div class="card"><div class="r"><input id="hn" placeholder="Nouvelle habitude"><button class="sb" data-a="addHb">Ajouter</button></div></div>
+  <div class="card">${S.hb.map(h=>`<div class="row"><button class="ck${h.d.includes(today)?" on":""}" data-a="tgHb" data-i="${h.id}" aria-label="Fait aujourd’hui"></button>
+  <div class="g"><div>${esc(h.n)}</div><small>Série : ${streak(h)} j</small><div class="dots">${last7(h).map(o=>`<i class="${o?"on":""}"></i>`).join("")}</div></div>
+  <button class="x" data-a="delHb" data-i="${h.id}" aria-label="Supprimer">×</button></div>`).join("")||'<p class="empty">Aucune habitude.</p>'}</div>`;
+}
+
+function vIdea(){
+  return `<h1>Idées</h1><p class="sub">Note vite, trie plus tard.</p>
+  <div class="card"><div class="r"><input id="i" placeholder="Une idée, un truc à faire, un lien"><button class="sb" data-a="addId">Noter</button></div></div>
+  <div class="card">${S.id.map(o=>`<div class="row"><div class="g">${esc(o.t)}</div><button class="sb" data-a="idDl" data-i="${o.id}">En échéance</button><button class="x" data-a="delId" data-i="${o.id}" aria-label="Supprimer">×</button></div>`).join("")||'<p class="empty">Boîte vide.</p>'}</div>`;
+}
+
+function vRev(){
+  const wk=S.dl.filter(x=>x.dn&&diff(x.dn)>=-7),
+    late=S.dl.filter(x=>!x.dn&&diff(x.d)<0),
+    nxt=S.dl.filter(x=>!x.dn&&diff(x.d)>=0&&diff(x.d)<=7).sort((a,b)=>a.d<b.d?-1:1),
+    noNx=S.pj.filter(p=>!p.nx);
+  const L=(l,f)=>l.length?l.map(f).join(""):'<div class="empty">Rien.</div>';
+  return `<h1>Revue de la semaine</h1><p class="sub">À faire le dimanche soir.</p>
+  <h3>Terminé ces 7 derniers jours</h3><div class="card"><div class="st">${wk.length}</div>${wk.map(x=>`<div><small>${esc(x.t)}</small></div>`).join("")}</div>
+  <h3>Ce qui traîne</h3><div class="card">${L(late,x=>`<div>${esc(x.t)} <small class="late">retard ${-diff(x.d)} j</small></div>`)}${noNx.map(p=>`<div>${esc(p.n)} <small class="late">sans prochaine action</small></div>`).join("")}</div>
+  <h3>Semaine à venir</h3><div class="card">${L(nxt,x=>`<div>${esc(x.t)} <small>${fmt(x.d)}</small></div>`)}</div>
+  <h3>Habitudes (7 jours)</h3><div class="card">${S.hb.map(h=>`<div class="r" style="margin:4px 0"><span class="g">${esc(h.n)}</span><b>${last7(h).filter(Boolean).length}/7</b></div>`).join("")||'<div class="empty">Aucune.</div>'}</div>
+  <h3>Idées à trier</h3><div class="card"><div class="st">${S.id.length}</div></div>
+  <h3>Données</h3><div class="card"><small>Les données restent sur cet appareil. Exporte un fichier JSON pour les sauvegarder ou les ouvrir sur Mac.</small><div class="r"><button class="sb g" data-a="exp">Exporter</button><label class="sb g" for="file" style="justify-content:center;margin:0;cursor:pointer">Importer</label></div><small id="ms"></small></div>`;
+}
+
+const T=[["today","Aujourd’hui",vToday],["pj","Projets",vProj],["hb","Habitudes",vHab],["id","Idées",vIdea],["rv","Revue",vRev]];
+function draw(){
+  $("#app").innerHTML=T.find(t=>t[0]==tab)[2]();
+  $("#nav").innerHTML=T.map(t=>`<button class="${t[0]==tab?"on":""}" data-a="tab" data-i="${t[0]}">${t[1]}</button>`).join("");
+}
+function act(a,i){
+  if(a=="tab")tab=i;
+  else if(a=="addDl"){const t=v("t").trim();if(!t)return;S.dl.push({id:uid(),t,d:v("d")||today,m:v("m")||"prj",p:$("#p").checked})}
+  else if(a=="doneDl"){const x=S.dl.find(y=>y.id==i);x.dn=x.dn?null:today}
+  else if(a=="delDl")S.dl=S.dl.filter(y=>y.id!=i);
+  else if(a=="addPj"){const n=v("n").trim();if(!n)return;S.pj.push({id:uid(),n,nx:"",it:[],jl:[],bp:0,bd:0})}
+  else if(a=="delPj")S.pj=S.pj.filter(y=>y.id!=i);
+  else if(a=="addIt"){const t=v("it"+i).trim();if(!t)return;S.pj.find(y=>y.id==i).it.push({t,ok:0})}
+  else if(a=="tgIt"){const [p,k]=i.split("|"),o=S.pj.find(y=>y.id==p).it[k];o.ok=o.ok?0:1}
+  else if(a=="delIt"){const [p,k]=i.split("|");S.pj.find(y=>y.id==p).it.splice(k,1)}
+  else if(a=="addJl"){const t=v("jl"+i).trim();if(!t)return;S.pj.find(y=>y.id==i).jl.push({t,ok:0})}
+  else if(a=="tgJl"){const [p,k]=i.split("|"),o=S.pj.find(y=>y.id==p).jl[k];o.ok=o.ok?0:1}
+  else if(a=="delJl"){const [p,k]=i.split("|");S.pj.find(y=>y.id==p).jl.splice(k,1)}
+  else if(a=="addHb"){const n=v("hn").trim();if(!n)return;S.hb.push({id:uid(),n,d:[]})}
+  else if(a=="tgHb"){const h=S.hb.find(y=>y.id==i),k=h.d.indexOf(today);k<0?h.d.push(today):h.d.splice(k,1)}
+  else if(a=="delHb")S.hb=S.hb.filter(y=>y.id!=i);
+  else if(a=="addId"){const t=v("i").trim();if(!t)return;S.id.unshift({id:uid(),t})}
+  else if(a=="delId")S.id=S.id.filter(y=>y.id!=i);
+  else if(a=="idDl"){const o=S.id.find(y=>y.id==i);S.dl.push({id:uid(),t:o.t,d:today,m:"prj",p:false});S.id=S.id.filter(y=>y.id!=i);tab="today"}
+  else if(a=="exp"){exportData();return}
+  save();draw();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(b)act(b.dataset.a,b.dataset.i)});
+document.addEventListener("change",e=>{const t=e.target;if(!t.dataset)return;const a=t.dataset.a;if(a=="nx"||a=="bp"||a=="bd"){const p=S.pj.find(y=>y.id==t.dataset.i);if(a=="nx")p.nx=t.value.trim();else p[a]=Math.max(0,parseFloat(String(t.value).replace(",","."))||0);save();draw()}});
+const msg=t=>{const m=$("#ms");if(m)m.textContent=t};
+async function exportData(){
+  const name="lifeos-"+today+".json",file=new File([JSON.stringify({schemaVersion:1,kind:"lifeos",exportedAt:new Date().toISOString(),data:S},null,2)],name,{type:"application/json"});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});msg("Export prêt.");return}}catch(e){if(e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);msg("Fichier téléchargé.");
+}
+$("#file").onchange=async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{
+    const p=JSON.parse(await f.text());
+    if(p.schemaVersion!==1||p.kind!=="lifeos"||!p.data)throw new Error("format");
+    if(!confirm("Remplacer les données de cet appareil par celles de ce fichier ?"))return;
+    S=Object.assign({dl:[],pj:[],hb:[],id:[]},p.data);norm();save();tab="rv";draw();msg("Données importées.");
+  }catch{msg("Fichier non reconnu : choisis un export du Life OS.")}
+};
+draw();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
